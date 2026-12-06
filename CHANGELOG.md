@@ -2,6 +2,19 @@
 
 All notable changes to MusicPlus. Versions are for WoW Forever 1.60.1 (Interface 16001).
 
+## 0.7.0
+
+Changes since 0.6.2:
+
+- 60 new songs, 6 each for 10 endgame zones: Eastern Plaguelands, Western Plaguelands, The Hinterlands, Burning Steppes, Searing Gorge, Blasted Lands, Un'Goro Crater, Azshara, Felwood and Silithus.
+- Each of those zones now has 12 custom songs: its 6 new ones plus the 6 it already borrowed from an earlier zone (same files, not copied).
+- New and borrowed songs strictly alternate whenever the zone's playlist is built (entering the zone, new round): new, borrowed, new, borrowed, with each group shuffled independently. The next round starts with the opposite kind of the last song played, so two new or two borrowed songs never play back to back, also across the end of a round.
+- Works with Track Order: *Classic tracks first* plays the classics, then the 12 alternating songs; *Interlace* alternates classic and custom songs, and the leftover custom songs still alternate; *MusicPlus Tracks Only* alternates the whole round.
+- `/mplus status` shows "(6 new + 6 borrowed songs, alternating)" in those zones.
+- Moonglade, Winterspring and Deadwind Pass are unchanged (still reuse an earlier zone's songs).
+- "Play music from all zones" now covers 228 unique songs (no alternation there).
+- Tip: after installing, fully restart the game; WoW doesn't see new audio files on `/reload`.
+
 ## 0.6.2
 
 Changes since 0.6.1:

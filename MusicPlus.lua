@@ -1,4 +1,13 @@
---[[ MusicPlus 0.6.2 (47 zones: 6 capitals and 41 zones, Alliance and Horde, levels 1-60, plus the Skyborne starting zone) for WoW: Forever 1.60.1 (Interface 16001)
+--[[ MusicPlus 0.7.0 (47 zones: 6 capitals and 41 zones, Alliance and Horde, levels 1-60, plus the Skyborne starting zone) for WoW: Forever 1.60.1 (Interface 16001)
+0.7.0: 10 of those 13 endgame zones (Eastern and Western Plaguelands, The Hinterlands, Burning Steppes, Searing Gorge,
+Blasted Lands, Un'Goro Crater, Azshara, Felwood, Silithus) get 6 NEW songs of their own (folder per zone, 60 files) and KEEP the
+6 borrowed ones (customsFrom): 12 customs per zone. z.newTracks / z.oldTracks / z.grpOf are built after load. BuildRotation
+alternates strictly new, borrowed, new, borrowed in the customs of such a zone (each group shuffled on its own); the
+next round / the next time the zone is entered starts with the group opposite to the last one played there (S.altLast,
+S.altZone). The game's original tracks are untouched: they still come first (Track Order "first") or alternate with the
+customs (Interlace), so the new/borrowed alternation always holds among the customs. Not used with Leveling Zone Music =
+all zones (no groups there; the 60 new songs join that pool: 228 unique songs). Moonglade, Winterspring and Deadwind Pass
+still only borrow (customsFrom, unchanged).
 0.6.2: 13 more leveling zones that reuse an existing zone's 6 custom songs (same files, not copied):
 Eastern Plaguelands (Duskwood), Western Plaguelands (Tirisfal Glades), Felwood (Teldrassil),
 Burning Steppes (Durotar), Azshara (Elwynn Forest), Moonglade (Zephras Isle; plays even when Zephras is off),
@@ -269,6 +278,8 @@ local PROMPT_WINDOW = 5     -- s after PLAYER_ENTERING_WORLD / landing in which 
 --              (an entry without a positive numeric len is ignored, so a typo can't break the timer)
 --   customsFrom key of another zone (optional): after load, customTracks is that zone's list (same files,
 --              not copied). The source zone's disable / default-off settings do not apply here.
+--              0.7.0: if the zone ALSO lists its own customs, those are the zone's new songs and the borrowed ones are kept:
+--              customTracks = new + borrowed, newTracks / oldTracks / grpOf (file -> "new" / "old") for the alternation.
 --   inns       subzone names (enUS) where the addon stays quiet so the game's inn music plays
 --   innSpots   { name, maps = { uiMapIDs }, x, y (0-1 map coords), r = radius in yards } - quiet there
 --              while IsIndoors() is true (for inns that have no subzone of their own)
@@ -1413,9 +1424,17 @@ local ZONES = {
             { id = 53493, len = 72.52, name = "Day Forest 2" },
             { id = 53494, len = 64.71, name = "Day Forest 3" },
         },
-        -- 0.6.2: reuse Dustwallow Marsh's 6 custom songs (same files under that zone's folder; not copied).
+        -- 0.7.0: its own 6 songs (customs, folder The Hinterlands) plus the 6 borrowed ones it already had (customsFrom: same files
+        -- as dustwallow-marsh, not copied) = 12 per zone; BuildRotation alternates new, borrowed, new, borrowed.
         customsFrom = "dustwallow-marsh",
-        customs = {},
+        customs = {
+            { file = "The Hinterlands\\Aerie Peak.mp3", len = 189.96, name = "Aerie Peak", display = "Aerie Peak" },
+            { file = "The Hinterlands\\JinthaAlor.mp3", len = 194.42, name = "JinthaAlor", display = "Jintha'Alor" },
+            { file = "The Hinterlands\\QuelDanil Lodge.mp3", len = 202.03, name = "QuelDanil Lodge", display = "Quel'Danil Lodge" },
+            { file = "The Hinterlands\\Revantusk Village.mp3", len = 189.84, name = "Revantusk Village", display = "Revantusk Village" },
+            { file = "The Hinterlands\\Seradane.mp3", len = 180.86, name = "Seradane", display = "Seradane" },
+            { file = "The Hinterlands\\ShadraAlor.mp3", len = 181.27, name = "ShadraAlor", display = "Shadra'Alor" },
+        },
         -- Revantusk Village itself (area 3317) has no zone music of its own.
         -- Revantusk Village hut (troll_hotel01, WMO 1198: TavernHorde, whole building): two circles fitted to its indoor group (r050 pipeline, 1.60.1 ADTs).
         inns = {},
@@ -1439,9 +1458,17 @@ local ZONES = {
             { id = 53814, len = 71.21, name = "Night Volcanic 1" },
             { id = 53815, len = 64.42, name = "Night Volcanic 2" },
         },
-        -- 0.6.2: reuse The Barrens's 6 custom songs (same files under that zone's folder; not copied).
+        -- 0.7.0: its own 6 songs (customs, folder Searing Gorge) plus the 6 borrowed ones it already had (customsFrom: same files
+        -- as barrens, not copied) = 12 per zone; BuildRotation alternates new, borrowed, new, borrowed.
         customsFrom = "barrens",
-        customs = {},
+        customs = {
+            { file = "Searing Gorge\\Blackchar Cave.mp3", len = 179.88, name = "Blackchar Cave", display = "Blackchar Cave" },
+            { file = "Searing Gorge\\Dustfire Valley.mp3", len = 179.64, name = "Dustfire Valley", display = "Dustfire Valley" },
+            { file = "Searing Gorge\\Embers of the Slag Pit.mp3", len = 182.54, name = "Embers of the Slag Pit", display = "Embers of the Slag Pit" },
+            { file = "Searing Gorge\\Firewatch Ridge.mp3", len = 180.48, name = "Firewatch Ridge", display = "Firewatch Ridge" },
+            { file = "Searing Gorge\\The Cauldron.mp3", len = 179.71, name = "The Cauldron", display = "The Cauldron" },
+            { file = "Searing Gorge\\Thorium Point Forge.mp3", len = 192.38, name = "Thorium Point Forge", display = "Thorium Point Forge" },
+        },
         -- No tavern music in Searing Gorge.
         inns = {},
         innSpots = {},
@@ -1463,9 +1490,17 @@ local ZONES = {
             { id = 53303, len = 40.92, name = "Night Barrens 2" },
             { id = 53304, len = 47.47, name = "Night Barrens 3" },
         },
-        -- 0.6.2: reuse Badlands's 6 custom songs (same files under that zone's folder; not copied).
+        -- 0.7.0: its own 6 songs (customs, folder Blasted Lands) plus the 6 borrowed ones it already had (customsFrom: same files
+        -- as badlands, not copied) = 12 per zone; BuildRotation alternates new, borrowed, new, borrowed.
         customsFrom = "badlands",
-        customs = {},
+        customs = {
+            { file = "Blasted Lands\\Dreadmaul Hold.mp3", len = 204.31, name = "Dreadmaul Hold", display = "Dreadmaul Hold" },
+            { file = "Blasted Lands\\Nethergarde Keep.mp3", len = 194.04, name = "Nethergarde Keep", display = "Nethergarde Keep" },
+            { file = "Blasted Lands\\Rise of the Defiler.mp3", len = 181.20, name = "Rise of the Defiler", display = "Rise of the Defiler" },
+            { file = "Blasted Lands\\Serpents Coil.mp3", len = 184.80, name = "Serpents Coil", display = "Serpent's Coil" },
+            { file = "Blasted Lands\\The Dark Portal.mp3", len = 194.83, name = "The Dark Portal", display = "The Dark Portal" },
+            { file = "Blasted Lands\\The Tainted Scar.mp3", len = 184.82, name = "The Tainted Scar", display = "The Tainted Scar" },
+        },
         -- No tavern music in the Blasted Lands.
         inns = {},
         innSpots = {},
@@ -1484,9 +1519,17 @@ local ZONES = {
             { id = 53430, len = 82.48, name = "Cursed Land 5" },
             { id = 53431, len = 74.17, name = "Cursed Land 6" },
         },
-        -- 0.6.2: reuse Elwynn Forest's 6 custom songs (same files under that zone's folder; not copied).
+        -- 0.7.0: its own 6 songs (customs, folder Azshara) plus the 6 borrowed ones it already had (customsFrom: same files
+        -- as elwynn, not copied) = 12 per zone; BuildRotation alternates new, borrowed, new, borrowed.
         customsFrom = "elwynn",
-        customs = {},
+        customs = {
+            { file = "Azshara\\Bay of Storms.mp3", len = 207.98, name = "Bay of Storms", display = "Bay of Storms" },
+            { file = "Azshara\\Forlorn Ridge.mp3", len = 180.79, name = "Forlorn Ridge", display = "Forlorn Ridge" },
+            { file = "Azshara\\Ruins of Eldarath.mp3", len = 190.03, name = "Ruins of Eldarath", display = "Ruins of Eldarath" },
+            { file = "Azshara\\Talrendis Point.mp3", len = 194.23, name = "Talrendis Point", display = "Talrendis Point" },
+            { file = "Azshara\\Temple of Arkkoran.mp3", len = 203.11, name = "Temple of Arkkoran", display = "Temple of Arkkoran" },
+            { file = "Azshara\\Valormok.mp3", len = 182.78, name = "Valormok", display = "Valormok" },
+        },
         -- No tavern music in Azshara.
         inns = {},
         innSpots = {},
@@ -1504,9 +1547,17 @@ local ZONES = {
             { id = 53426, len = 54.79, name = "Cursed Land 1" },
             { id = 53428, len = 64.32, name = "Cursed Land 3" },
         },
-        -- 0.6.2: reuse Teldrassil's 6 custom songs (same files under that zone's folder; not copied).
+        -- 0.7.0: its own 6 songs (customs, folder Felwood) plus the 6 borrowed ones it already had (customsFrom: same files
+        -- as teldrassil, not copied) = 12 per zone; BuildRotation alternates new, borrowed, new, borrowed.
         customsFrom = "teldrassil",
-        customs = {},
+        customs = {
+            { file = "Felwood\\Bloodvenom Falls.mp3", len = 179.59, name = "Bloodvenom Falls", display = "Bloodvenom Falls" },
+            { file = "Felwood\\Emerald Sanctuary.mp3", len = 183.19, name = "Emerald Sanctuary", display = "Emerald Sanctuary" },
+            { file = "Felwood\\Irontree Woods.mp3", len = 193.63, name = "Irontree Woods", display = "Irontree Woods" },
+            { file = "Felwood\\Jaedenars Fall.mp3", len = 179.90, name = "Jaedenars Fall", display = "Jaedenar's Fall" },
+            { file = "Felwood\\Shatter Scar Vale.mp3", len = 194.04, name = "Shatter Scar Vale", display = "Shatter Scar Vale" },
+            { file = "Felwood\\Timbermaw Hold.mp3", len = 177.19, name = "Timbermaw Hold", display = "Timbermaw Hold" },
+        },
         -- No tavern music in Felwood.
         inns = {},
         innSpots = {},
@@ -1525,9 +1576,17 @@ local ZONES = {
             { id = 53697, len = 90.52, name = "Soggy Place 3" },
             { id = 53698, len = 89.37, name = "Soggy Place 4" },
         },
-        -- 0.6.2: reuse Stranglethorn Vale's 6 custom songs (same files under that zone's folder; not copied).
+        -- 0.7.0: its own 6 songs (customs, folder UnGoro Crater) plus the 6 borrowed ones it already had (customsFrom: same files
+        -- as stranglethorn-vale, not copied) = 12 per zone; BuildRotation alternates new, borrowed, new, borrowed.
         customsFrom = "stranglethorn-vale",
-        customs = {},
+        customs = {
+            { file = "UnGoro Crater\\Fire Plume Ridge.mp3", len = 181.63, name = "Fire Plume Ridge", display = "Fire Plume Ridge" },
+            { file = "UnGoro Crater\\Golakka Hot Springs.mp3", len = 193.34, name = "Golakka Hot Springs", display = "Golakka Hot Springs" },
+            { file = "UnGoro Crater\\Lakkari Tar Pits.mp3", len = 189.60, name = "Lakkari Tar Pits", display = "Lakkari Tar Pits" },
+            { file = "UnGoro Crater\\Marshals Refuge.mp3", len = 179.90, name = "Marshals Refuge", display = "Marshal's Refuge" },
+            { file = "UnGoro Crater\\Terror Run.mp3", len = 184.82, name = "Terror Run", display = "Terror Run" },
+            { file = "UnGoro Crater\\The Crystal Pylons.mp3", len = 186.02, name = "The Crystal Pylons", display = "The Crystal Pylons" },
+        },
         -- No tavern music in Un'Goro Crater.
         inns = {},
         innSpots = {},
@@ -1547,9 +1606,17 @@ local ZONES = {
             { id = 53814, len = 71.21, name = "Night Volcanic 1" },
             { id = 53815, len = 64.42, name = "Night Volcanic 2" },
         },
-        -- 0.6.2: reuse Durotar's 6 custom songs (same files under that zone's folder; not copied).
+        -- 0.7.0: its own 6 songs (customs, folder Burning Steppes) plus the 6 borrowed ones it already had (customsFrom: same files
+        -- as durotar, not copied) = 12 per zone; BuildRotation alternates new, borrowed, new, borrowed.
         customsFrom = "durotar",
-        customs = {},
+        customs = {
+            { file = "Burning Steppes\\Altar of Storms.mp3", len = 189.38, name = "Altar of Storms", display = "Altar of Storms" },
+            { file = "Burning Steppes\\Blackrock Stronghold.mp3", len = 193.22, name = "Blackrock Stronghold", display = "Blackrock Stronghold" },
+            { file = "Burning Steppes\\Dreadmaul Rock.mp3", len = 187.63, name = "Dreadmaul Rock", display = "Dreadmaul Rock" },
+            { file = "Burning Steppes\\Flame Crest.mp3", len = 210.02, name = "Flame Crest", display = "Flame Crest" },
+            { file = "Burning Steppes\\Morgans Vigil.mp3", len = 198.02, name = "Morgans Vigil", display = "Morgan's Vigil" },
+            { file = "Burning Steppes\\Ruins of Thaurissan.mp3", len = 192.02, name = "Ruins of Thaurissan", display = "Ruins of Thaurissan" },
+        },
         -- No tavern music in the Burning Steppes.
         inns = {},
         innSpots = {},
@@ -1568,9 +1635,17 @@ local ZONES = {
             { id = 53430, len = 82.48, name = "Cursed Land 5" },
             { id = 53431, len = 74.17, name = "Cursed Land 6" },
         },
-        -- 0.6.2: reuse Tirisfal Glades's 6 custom songs (same files under that zone's folder; not copied).
+        -- 0.7.0: its own 6 songs (customs, folder Western Plaguelands) plus the 6 borrowed ones it already had (customsFrom: same files
+        -- as tirisfal, not copied) = 12 per zone; BuildRotation alternates new, borrowed, new, borrowed.
         customsFrom = "tirisfal",
-        customs = {},
+        customs = {
+            { file = "Western Plaguelands\\Chillwind Camp Watch.mp3", len = 182.04, name = "Chillwind Camp Watch", display = "Chillwind Camp Watch" },
+            { file = "Western Plaguelands\\Dalsons Tears.mp3", len = 181.44, name = "Dalsons Tears", display = "Dalson's Tears" },
+            { file = "Western Plaguelands\\Felstone Field.mp3", len = 185.23, name = "Felstone Field", display = "Felstone Field" },
+            { file = "Western Plaguelands\\Ghosts of Caer Darrow.mp3", len = 180.02, name = "Ghosts of Caer Darrow", display = "Ghosts of Caer Darrow" },
+            { file = "Western Plaguelands\\Hearthglens Scarlet Bells.mp3", len = 188.04, name = "Hearthglens Scarlet Bells", display = "Hearthglen's Scarlet Bells" },
+            { file = "Western Plaguelands\\Shadows of Scholomance.mp3", len = 179.64, name = "Shadows of Scholomance", display = "Shadows of Scholomance" },
+        },
         -- No tavern music in the Western Plaguelands.
         inns = {},
         innSpots = {},
@@ -1589,9 +1664,17 @@ local ZONES = {
             { id = 53430, len = 82.48, name = "Cursed Land 5" },
             { id = 53431, len = 74.17, name = "Cursed Land 6" },
         },
-        -- 0.6.2: reuse Duskwood's 6 custom songs (same files under that zone's folder; not copied).
+        -- 0.7.0: its own 6 songs (customs, folder Eastern Plaguelands) plus the 6 borrowed ones it already had (customsFrom: same files
+        -- as duskwood, not copied) = 12 per zone; BuildRotation alternates new, borrowed, new, borrowed.
         customsFrom = "duskwood",
-        customs = {},
+        customs = {
+            { file = "Eastern Plaguelands\\Corins Crossing.mp3", len = 179.95, name = "Corins Crossing", display = "Corin's Crossing" },
+            { file = "Eastern Plaguelands\\Darrowshires Lost Children.mp3", len = 184.82, name = "Darrowshires Lost Children", display = "Darrowshire's Lost Children" },
+            { file = "Eastern Plaguelands\\Lights Hope Vigil.mp3", len = 179.95, name = "Lights Hope Vigil", display = "Light's Hope Vigil" },
+            { file = "Eastern Plaguelands\\Plaguewood Shadows.mp3", len = 181.56, name = "Plaguewood Shadows", display = "Plaguewood Shadows" },
+            { file = "Eastern Plaguelands\\The Fall of Stratholme.mp3", len = 179.78, name = "The Fall of Stratholme", display = "The Fall of Stratholme" },
+            { file = "Eastern Plaguelands\\Tyrs Hand Crusade.mp3", len = 181.63, name = "Tyrs Hand Crusade", display = "Tyr's Hand Crusade" },
+        },
         -- No tavern music in the Eastern Plaguelands.
         inns = {},
         innSpots = {},
@@ -1638,9 +1721,17 @@ local ZONES = {
             { id = 53436, len = 62.47, name = "Night Desert 2" },
             { id = 53437, len = 57.74, name = "Night Desert 3" },
         },
-        -- 0.6.2: reuse Westfall's 6 custom songs (same files under that zone's folder; not copied).
+        -- 0.7.0: its own 6 songs (customs, folder Silithus) plus the 6 borrowed ones it already had (customsFrom: same files
+        -- as westfall, not copied) = 12 per zone; BuildRotation alternates new, borrowed, new, borrowed.
         customsFrom = "westfall",
-        customs = {},
+        customs = {
+            { file = "Silithus\\Cenarion Hold.mp3", len = 193.22, name = "Cenarion Hold", display = "Cenarion Hold" },
+            { file = "Silithus\\HiveRegal.mp3", len = 180.00, name = "HiveRegal", display = "Hive'Regal" },
+            { file = "Silithus\\Southwind Village.mp3", len = 182.83, name = "Southwind Village", display = "Southwind Village" },
+            { file = "Silithus\\The Scarab Wall.mp3", len = 193.22, name = "The Scarab Wall", display = "The Scarab Wall" },
+            { file = "Silithus\\Twilight Base Camp.mp3", len = 199.63, name = "Twilight Base Camp", display = "Twilight Base Camp" },
+            { file = "Silithus\\Valors Rest.mp3", len = 193.22, name = "Valors Rest", display = "Valor's Rest" },
+        },
         -- No tavern music in Silithus (the Cenarion Hold inn has none).
         inns = {},
         innSpots = {},
@@ -1790,7 +1881,16 @@ end
 for key, z in pairs(ZONES) do
     if z.customsFrom then
         local src = ZONES[z.customsFrom]
-        if src then z.customTracks = src.customTracks end
+        if src and #z.customTracks > 0 and #src.customTracks > 0 then
+            -- 0.7.0: own songs (new) + the borrowed ones (old); customTracks lists new first, then old
+            local all = {}
+            z.newTracks, z.oldTracks, z.grpOf = z.customTracks, src.customTracks, {}
+            for _, t in ipairs(z.newTracks) do all[#all + 1] = t; z.grpOf[t.file] = "new" end
+            for _, t in ipairs(z.oldTracks) do all[#all + 1] = t; z.grpOf[t.file] = "old" end
+            z.customTracks = all
+        elseif src then
+            z.customTracks = src.customTracks
+        end
     end
 end
 
@@ -1839,8 +1939,9 @@ for _, key in ipairs(ZONE_ORDER) do
     local z = ZONES[key]
     z.city = CAPITALS[key] == true
     -- 0.6.2: zones that reuse another zone's customs are not added again (same files).
-    if not z.city and not z.customsFrom then
-        for _, t in ipairs(z.customTracks) do ALL_LEVELING_CUSTOMS[#ALL_LEVELING_CUSTOMS + 1] = t end
+    -- 0.7.0: a zone with its own songs on top of borrowed ones adds only the own (new) ones.
+    if not z.city and (z.newTracks or not z.customsFrom) then
+        for _, t in ipairs(z.newTracks or z.customTracks) do ALL_LEVELING_CUSTOMS[#ALL_LEVELING_CUSTOMS + 1] = t end
     end
 end
 
@@ -1883,7 +1984,7 @@ local S = {
     needRestart = false, debug = false, muted = false, warnedMusicOff = false,
     sawPlaying = false, everHeard = false, interrupted = false, resuming = false,
     lastAttempt = 0, attempts = 0, isPlayingWorks = false,
-    zone = nil, nOrig = 0, nCustom = 0, lastFile = nil, mutedIDs = nil, pendingSwitch = nil,
+    zone = nil, nOrig = 0, nCustom = 0, lastFile = nil, altLast = nil, altZone = nil, mutedIDs = nil, pendingSwitch = nil,
     posTicker = nil, seenState = nil, seenCount = 0, restoreTimer = nil,
     innSpot = nil, innZone = nil, innEnter = 0, innOut = 0, innFar = 0, -- inn-spot hysteresis (latch)
     fade = nil, -- volume fade-out in progress: { orig (number), origStr, last, start, dur, ticker, finishing, wrote (0.5.13) }
@@ -2342,11 +2443,35 @@ end
 -- starting with a classic track; leftovers of the longer list are appended. The song that played last
 -- (loop boundary or re-entry) is never first: if the shuffle puts it there, it's swapped with another
 -- song of its group.
+-- 0.7.0: a zone with new + borrowed customs (z.newTracks / z.oldTracks, zone-only pool) alternates them strictly in
+-- its customs: new, borrowed, new, borrowed (each group shuffled separately). The first custom of a round is of the
+-- group opposite to the last custom played in this zone (S.altLast), new when nothing was played yet, so the
+-- alternation also holds over the loop and reshuffle boundary. Originals sit outside it: Track Order "first" =
+-- originals, then the alternating customs; Interlace = original, custom, original, custom, ..., so two customs are
+-- never next to each other except in the leftover tail, which alternates too. Customs only (Song Selection Mode 2):
+-- the whole round alternates.
 local function BuildRotation(z)
-    local orig, cust = Shuffled(OrigPool(z)), Shuffled(CustomPool(z)) -- 0.5.7: the customs pool; 0.6.0: OrigPool (song mode)
+    local orig, cust = Shuffled(OrigPool(z)), nil -- 0.6.0: OrigPool (song mode)
+    local pool = CustomPool(z)                    -- 0.5.7: the customs pool
+    local alt = z.newTracks and z.oldTracks and #z.newTracks > 0 and #z.oldTracks > 0 and pool == z.customTracks
+    if alt then
+        local lead, other = Shuffled(z.newTracks), Shuffled(z.oldTracks)
+        if S.altZone == z.key and S.altLast == "new" then lead, other = other, lead end
+        if #orig == 0 and #lead > 1 and lead[1].file == S.lastFile then -- never repeat the song that just played
+            local j = math.random(2, #lead)
+            lead[1], lead[j] = lead[j], lead[1]
+        end
+        cust = {}
+        for i = 1, math.max(#lead, #other) do
+            if lead[i] then cust[#cust + 1] = lead[i] end
+            if other[i] then cust[#cust + 1] = other[i] end
+        end
+    else
+        cust = Shuffled(pool)
+    end
     local interlace = SONGMODE.InterlaceOn() and #orig > 0 and #cust > 0
     local first = interlace and orig or ((#orig > 0) and orig or cust)
-    if #first > 1 and first[1].file == S.lastFile then
+    if not (alt and first == cust) and #first > 1 and first[1].file == S.lastFile then
         local j = math.random(2, #first)
         first[1], first[j] = first[j], first[1]
     end
@@ -2588,6 +2713,7 @@ function PlayIndex(i, failures, noPush)
     end
     S.track, S.handle, S.lastFile = track, handle, track.file
     S.extra, S.extraLabel = false, nil -- 0.6.0
+    if S.zone.grpOf and S.zone.grpOf[track.file] then S.altLast, S.altZone = S.zone.grpOf[track.file], S.zone.key end -- 0.7.0
     NoteStarted(track, i, noPush)      -- 0.6.0
     if DB.titles then Print(("Now playing: %s (%s)"):format(track.name, PosLabel(i))) end -- 0.5.1: "Show song titles"
     StartTracking(track)
@@ -4055,7 +4181,7 @@ local function BuildOptionsNav(f)
 end
 
 local function CreateOptionsWindow()
-    local f = MakeWindow("MusicPlusOptionsFrame", WIN_W, WIN_H, "MusicPlus 0.6.2")
+    local f = MakeWindow("MusicPlusOptionsFrame", WIN_W, WIN_H, "MusicPlus 0.7.0")
     f:SetScript("OnDragStop", function(self)
         self:StopMovingOrSizing()
         local point, _, relPoint, px, py = self:GetPoint()
@@ -4173,7 +4299,8 @@ local function Status()
     Print(("Zone: %s, Real: %s, Subzone: \"%s\""):format(GetZoneText() or "", GetRealZoneText() or "", GetSubZoneText() or ""))
     if z then
         Print(("%s: %d original + %d custom songs in the rotation%s"):format(z.title, #OrigPool(z), #CustomPool(z), -- 0.6.0: OrigPool
-            (z.city and DB.pool == "all") and " (a city: always its own songs)" or (CustomPool(z) ~= z.customTracks and " (customs from all leveling zones)" or "")))
+            (z.city and DB.pool == "all") and " (a city: always its own songs)" or (CustomPool(z) ~= z.customTracks and " (customs from all leveling zones)" or
+            (z.newTracks and (" (" .. #z.newTracks .. " new + " .. #z.oldTracks .. " borrowed songs, alternating)") or ""))))
         Print("This zone: " .. z.title .. " - MusicPlus " .. (ZoneDisabled(z) and "|cffff4040OFF here|r (disabled for this zone; /mplus zone on)"
             or "on here")) -- 0.5.9
     end
@@ -4573,4 +4700,4 @@ f:SetScript("OnUpdate", function()
     lastFrame = now
 end)
 
-Print("v0.6.2 loaded (" .. #ZONE_ORDER .. " zones). /mplus for options, /mplus help for commands.")
+Print("v0.7.0 loaded (" .. #ZONE_ORDER .. " zones). /mplus for options, /mplus help for commands.")

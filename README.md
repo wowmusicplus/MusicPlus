@@ -1,9 +1,9 @@
 # MusicPlus
 
-**Additional zone music for WoW Forever (Classic 1.60.1).** MusicPlus adds 204 unique custom songs: 6 per zone across all 47 Classic zones, covering all 6 classic capitals, every Alliance and Horde zone from level 1 to 60, and Zephras Isle, the Skyborne starting zone. Each new song is written around the mood of its zone. 13 later leveling zones reuse another zone's songs (same files, not copied). By default each zone plays its original Classic tracks first, then its 6 custom songs, shuffled and blended seamlessly; Track Order can also interlace the two, starting with a classic track. Inns with their own tavern music keep it, unchanged, and you can choose between continuous music or the original experience, with gaps of silence between songs.
+**Additional zone music for WoW Forever (Classic 1.60.1).** MusicPlus adds 264 unique custom songs: 6 per zone across all 47 Classic zones (12 in the 10 endgame zones), covering all 6 classic capitals, every Alliance and Horde zone from level 1 to 60, and Zephras Isle, the Skyborne starting zone. Each new song is written around the mood of its zone. In 10 endgame zones the 6 new songs alternate with 6 songs borrowed from an earlier zone; 3 more zones still reuse another zone's songs (same files, not copied). By default each zone plays its original Classic tracks first, then its 6 custom songs, shuffled and blended seamlessly; Track Order can also interlace the two, starting with a classic track. Inns with their own tavern music keep it, unchanged, and you can choose between continuous music or the original experience, with gaps of silence between songs.
 
 - Client: WoW Forever (classic-style beta), version 1.60.1, TOC Interface `16001`
-- Current version: **0.6.2**
+- Current version: **0.7.0**
 
 > **Get the addon from the [Releases page](https://github.com/wowmusicplus/MusicPlus/releases/latest)**, not the green **Code** button. The Code download is only the source and has **no songs** in it.
 
@@ -29,7 +29,7 @@ A few details:
 
 ### The 47 zones
 
-6 capital cities, 7 starting zones and 34 leveling zones, from level 1 to 60. The number after each zone is how many original Classic tracks it has. Every zone also has 6 custom songs; 13 leveling zones reuse another zone's songs (same files, not copied).
+6 capital cities, 7 starting zones and 34 leveling zones, from level 1 to 60. The number after each zone is how many original Classic tracks it has. Every zone also has 6 custom songs (12 in the 10 endgame zones); 13 leveling zones reuse another zone's songs (same files, not copied).
 
 | Group | Zones |
 |---|---|
@@ -38,7 +38,7 @@ A few details:
 | Leveling zones (10–50) | Westfall (4), Loch Modan (3), Darkshore (4), Silverpine Forest (6), The Barrens (6), Redridge Mountains (3), Stonetalon Mountains (6), Duskwood (6), Ashenvale (5), Wetlands (5), Hillsbrad Foothills (3), Stranglethorn Vale (6), Thousand Needles (4), Arathi Highlands (7), Desolace (6), Alterac Mountains (3), Dustwallow Marsh (5), Swamp of Sorrows (3), Badlands (6), Feralas (6), Tanaris (6) |
 | Leveling zones (40–60) | The Hinterlands (3), Searing Gorge (4), Blasted Lands (6), Azshara (3), Felwood (2), Un'Goro Crater (3), Burning Steppes (4), Western Plaguelands (3), Eastern Plaguelands (3), Winterspring (7), Silithus (6), Deadwind Pass (6), Moonglade (4) |
 
-**13 of these zones reuse another zone's custom songs** (same files, not copied). Each still plays its own original Classic tracks. Moonglade uses Zephras Isle's songs but plays even when MusicPlus is off in Zephras Isle.
+**13 of these zones reuse another zone's custom songs** (same files, not copied). Each still plays its own original Classic tracks. Since 0.7.0, 10 of the 13 (all except Moonglade, Winterspring and Deadwind Pass) also have 6 songs of their own, and play all 12 with new and borrowed songs strictly alternating: a new song, then a borrowed one, and so on, each group shuffled; the next round starts with the opposite kind of the last song played. With Track Order *Interlace* the classic tracks alternate with these songs first, then the alternation continues through the leftovers. Moonglade uses Zephras Isle's songs but plays even when MusicPlus is off in Zephras Isle.
 
 | Zone | Reuses the songs from |
 |---|---|
@@ -64,7 +64,7 @@ Zones that share music in the game share the same originals. For example, Elwynn
 
 ## Install
 
-1. Go to the **[Releases page](https://github.com/wowmusicplus/MusicPlus/releases/latest)** and download **`MusicPlus-v0.6.2.zip`** (under *Assets*).
+1. Go to the **[Releases page](https://github.com/wowmusicplus/MusicPlus/releases/latest)** and download **`MusicPlus-v0.7.0.zip`** (under *Assets*).
    Don't use the green **Code → Download ZIP** button: that one has no songs.
 2. Extract the zip into your WoW Forever AddOns folder so the path looks exactly like this:
    ```
@@ -72,7 +72,7 @@ Zones that share music in the game share the same originals. For example, Elwynn
    ```
    The zip already contains the `MusicPlus` folder, so extract it straight into `AddOns`. Make sure you don't end up with `MusicPlus\MusicPlus\...`.
 3. Start the game. At character select, click **AddOns** and make sure **MusicPlus** is enabled (tick *Load out of date AddOns* if it's listed as out of date).
-4. Log in. You should see `MusicPlus: v0.6.2 loaded (47 zones)` in chat, and the MusicPlus window pops up once to welcome you.
+4. Log in. You should see `MusicPlus: v0.7.0 loaded (47 zones)` in chat, and the MusicPlus window pops up once to welcome you.
 
 **Nothing to hear?** Check that the game's Music is turned on and its volume is up. `/mplus status` warns you if Music is off. `/mplus test` plays one of the custom songs anywhere, as a quick check.
 
@@ -93,7 +93,7 @@ Type **`/mplus`** to open the MusicPlus window, which holds all the options. At 
 | Play music when game is in background | **On** | The game's "Sound in Background" setting, so alt-tabbing doesn't interrupt the music. If you turn it off, MusicPlus remembers that. |
 | Music volume slider | – | The same as the game's Music volume. |
 | **Music page** | | |
-| Leveling Zone Music | **For this zone only** | **For this zone only:** each zone plays its own songs. **Play music from all zones:** in the starting and leveling zones, the zone's own original tracks play first, then the custom songs from all of those zones (168 unique songs; 13 zones reuse another zone's songs, so those files aren't added twice), shuffled. Capital cities always play only their own songs. Changing this setting starts the rotation fresh at the custom songs. |
+| Leveling Zone Music | **For this zone only** | **For this zone only:** each zone plays its own songs. **Play music from all zones:** in the starting and leveling zones, the zone's own original tracks play first, then the custom songs from all of those zones (228 unique songs; zones that reuse another zone's songs don't add those files twice; the new/borrowed alternation applies to *For this zone only*), shuffled. Capital cities always play only their own songs. Changing this setting starts the rotation fresh at the custom songs. |
 | Song Selection Mode | **Classic Tracks and MusicPlus** | **Classic Tracks and MusicPlus:** plays both the original Classic tracks and the MusicPlus songs (see Track Order). **MusicPlus Tracks Only:** every zone, the 6 capitals included, plays only its MusicPlus songs. City intros still play if *Play city intro on arrival* is on. Takes effect from the next song. Same as `/mplus songs classic` / `only`. |
 | Track Order | **Classic tracks first** | Only used when Song Selection Mode is *Classic Tracks and MusicPlus* (greyed out for *MusicPlus Tracks Only*). **Classic tracks first** (default): all classic tracks (shuffled), then all MusicPlus songs (shuffled). **Interlace:** alternates classic tracks and MusicPlus songs, starting with a classic track; if one kind runs out, the rest of the other kind finish the round. Changing it starts a fresh round right away. Same as `/mplus order first` / `interlace`. |
 | Play city intro on arrival | **On** | Plays the capital's original intro music when you arrive (at most once an hour per city), then the rotation. |
@@ -178,7 +178,7 @@ Good to know:
 
 ## Quick check (optional)
 
-1. `/reload`: chat says `MusicPlus: v0.6.2 loaded (47 zones)`.
+1. `/reload`: chat says `MusicPlus: v0.7.0 loaded (47 zones)`.
 2. `/mplus titles on`, then walk into Stormwind: `Now playing: ... (Original 1/8)`. Use `/mplus skip` to get to the custom songs (`Custom 1/6`).
 3. Walk into the Slaughtered Lamb bar or the Lion's Pride Inn: the song fades out and tavern music plays. Walk back out: a new rotation starts.
 4. Untick **Loop music** and let a song end: silence with a countdown in the window, then the next song 3–5 minutes later.
@@ -196,7 +196,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the version history.
 
 ## Music credits
 
-- **Custom songs:** the 204 unique custom songs (6 per zone; 13 zones reuse another zone's songs) were created by the author with [Suno](https://suno.com) on a Premier plan, which includes commercial rights.
+- **Custom songs:** the 264 unique custom songs (6 per zone, 12 in the 10 endgame zones; 3 zones reuse another zone's songs) were created by the author with [Suno](https://suno.com) on a Premier plan, which includes commercial rights.
 - **Original Warcraft music:** the original zone music is © Blizzard Entertainment. MusicPlus plays it from your own game client; none of it is included in this repository or the release zip.
 
 ## License
